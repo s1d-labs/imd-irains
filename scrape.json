@@ -1,13 +1,8 @@
 {
   "family": "imd-irains",
-  "about": "imd rain data",
-  "setup": [
-    "pip install -r requirements.txt"
-  ],
+  "about": "IMD iRAINS open API (irainshydro.imd.gov.in): daily station rain, district, block and subdivision rain departure. Maharashtra rows kept; the national answer is kept raw. Station data exists only for a rolling window of about 60 days, so a daily snapshot is needed.",
+  "setup": ["pip install -r requirements.txt"],
   "tasks": {
-    "crawl": [
-      "python",
-      "crawl.py"
-    ]
+    "crawl": ["python", "crawl.py"]
   }
 }
