@@ -91,7 +91,7 @@ def main():
             body = fetch(hub, session, item["payload"]["kind"], item["payload"]["date"])
             res = result(item, body) if body else None
             if res is None:
-                hub.failure("answer", item["key"], "no usable answer", kind=item["payload"]["kind"])
+                hub.failure("answer", item["key"], "no usable answer", what=item["payload"]["kind"])
                 hub.complete([item["key"]], "failed", error="no usable answer")
                 continue
             rid, data, files = res

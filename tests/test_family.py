@@ -83,3 +83,9 @@ def test_backfill_counts():
     assert sum(1 for j in js if j[0] == "district") == days
     assert 0 < station <= family.STATION_WINDOW_DAYS + 1
     assert min(j[1] for j in js) == "2025-06-01"
+
+
+def test_failure_call_matches_the_client_signature():
+    """A bad answer calls hub.failure; a keyword clash there once crashed a worker."""
+    from scrape_hub_client import LocalHub
+    LocalHub().failure("answer", "station|2026-12-24|x", "no usable answer", what="station")
